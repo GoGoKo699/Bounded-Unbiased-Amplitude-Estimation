@@ -22,6 +22,8 @@ Canonical entrypoints:
 - science/positive-weights.md: likelihood weights, product moments, relative
   target perturbation and the limits of Markov-chain comparisons.
 - science/restoration.md: separate ideal parity-restoration mode and its tail.
+- science/simplex-application.md: three-outcome composition of fixed scalar
+  clocks, exact normalization and mean, and the hard original-source cap.
 - science/interpretation.md: connected significance and resource comparisons.
 - references/related-work.md: imported ingredients, closest theorem comparisons
   and the limits of the literature assessment.
@@ -43,6 +45,8 @@ Reader routes:
   inverse, reflections, workspace, clock synthesis, output arithmetic and shots.
 - Statistics: positive-weights after the main estimator theorem; retain the
   distinction between target correctness and sampling efficiency.
+- Three-outcome estimation: simplex-application after variance-proof and
+  circuits-and-resources; Quantum-Simplex-Estimation owns the joint proof.
 - Reproduction: read verification/README.md and execute the documented commands.
 
 Preserve these distinctions:

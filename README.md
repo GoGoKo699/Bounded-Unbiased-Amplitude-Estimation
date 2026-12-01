@@ -23,6 +23,8 @@ The implemented family uses $`M+1=2^\ell`$. Its clock requires two quantum Fouri
 
 The contribution is the conjunction of positivity, exact ideal unbiasedness, a deterministic costly-call budget and a variance proportional to $`p(1-p)`$. Sine probe states, cosine observables, quantum sine transforms and general amplitude-estimation speedups are established ingredients. The [related-work comparison](references/related-work.md) identifies those ingredients and distinguishes this construction from existing nearly unbiased and hybrid estimators. No new generic precision exponent is claimed.
 
+For a source with three labels, batches of these scalar clocks can return one exactly unbiased probability vector in every run. A fixed schedule of shorter clocks and a final raw source draw give total mean-square error $`O(T^{-2})`$ with a hard $`O(T)`$ original-source query cap. See the [worked scalar application](science/simplex-application.md) and the joint proof in [Quantum-Simplex-Estimation](https://github.com/GoGoKo699/Quantum-Simplex-Estimation/blob/main/science/hard-cap-estimator.md).
+
 ## Read the science
 
 Begin with the [model and operational construction](science/model-and-estimator.md), then follow the [variance proof](science/variance-proof.md). The [circuit ledger](science/circuits-and-resources.md) explains how the mathematical measurement is realized and what it costs. [Finite precision](science/finite-precision.md) connects that ideal result to compiled gates. The [resource interpretation](science/interpretation.md) joins these results and explains the relevant comparisons.
