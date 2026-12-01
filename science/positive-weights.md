@@ -54,7 +54,7 @@ These statements concern the probability of the sampler actually implemented. Th
 Let $`(\Theta,\mu)`$ be a parameter space with a reference measure. Suppose:
 
 1. $`\rho:\Theta\to[0,\infty)`$ is a known measurable prefactor, including the prior and any exactly evaluated likelihood terms.
-2. $`\ell(\theta)\ge0`$ is the likelihood term to be estimated, and $`0<C:=\int\rho(\theta)\ell(\theta)\,\mu(d\theta)<\infty`$.
+2. $`\ell(\theta)\ge0`$ is the likelihood term to be estimated, and $`0\lt C:=\int\rho(\theta)\ell(\theta)\,\mu(d\theta)<\infty`$.
 3. At each parameter value, an executable probability kernel $`D_\theta(dw)`$ generates a finite nonnegative weight satisfying $`\int wD_\theta(dw)=\ell(\theta)`$.
 4. The classical proposal has a measurable density $`k(\theta,\theta')`$ with respect to $`\mu`$, and the required prefactor and proposal ratios can be evaluated and sampled correctly.
 
@@ -159,16 +159,16 @@ The parameter and observed factor index may remain classical. Process the factor
 For a sampler $`A_{i,\theta}`$, a Grover step contains the sampler, its inverse, the success reflection, and the initial-state reflection, with all controls charged. A complete likelihood evaluation has a cost of the form
 
 ```math
+\begin{aligned}
 C_{\mathrm{eval}}(\theta)
-=\sum_i\left[
-C_{\mathrm{prepare},i}
-+M_iC_{\mathrm{controlled\ Grover},i}
-+C_{\mathrm{clock},i}
-+C_{\mathrm{readout},i}
-+C_{\mathrm{output},i}
-\right]
-+C_{\mathrm{data}}+C_{\mathrm{product}}.
+={}&\sum_i\bigl[C_{\mathrm{prepare},i}
+ +M_iC_{\mathrm{controlled\ Grover},i}
+ +C_{\mathrm{clock},i}\\
+&\hspace{1.7em} +C_{\mathrm{readout},i}
+ +C_{\mathrm{output},i}\bigr]\\
+&+C_{\mathrm{data}}+C_{\mathrm{product}}.
 \qquad\text{(11)}
+\end{aligned}
 ```
 
 All terms in (11) must use a common work or time unit. This is an accounting interface, not a gate bound. If the finite-precision orientation in Section 6 is used, its extra independent sampler execution is also charged. The per-step classical proposal, parameter updates, compilation, acceptance calculation, and any initialization retries are additional costs. Sequential factor processing uses at most the largest factor workspace plus the largest clock and any required ancillas. It still reads all required observation bits and carries out the classical product calculation.
@@ -208,7 +208,7 @@ The inequality $`\sqrt2<99/70`$ proves that (12) is greater than $`8/546875>10^{
 >\mathbb E(\overline B_6-t)_+,
 ```
 
-so $`Z_7\not\le_{\mathrm{cx}}\overline B_6`$. Nevertheless
+so $`Z_7\nleq_{\mathrm{cx}}\overline B_6`$. Nevertheless
 
 ```math
 \mathrm{Var}(Z_7)
@@ -245,7 +245,7 @@ Zero weights can make the logarithm of a likelihood estimate undefined even when
 
 ### 6.1 A reweighting bound
 
-**Lemma 3.** Let $`\pi`$ be a probability measure, and let $`h`$ be measurable with $`0<a\le h\le b<\infty`$, $`\pi`$-almost surely. Define $`d\widetilde\pi=h\,d\pi/\mathbb E_\pi h`$. Then
+**Lemma 3.** Let $`\pi`$ be a probability measure, and let $`h`$ be measurable with $`0\lt a\le h\le b<\infty`$, $`\pi`$-almost surely. Define $`d\widetilde\pi=h\,d\pi/\mathbb E_\pi h`$. Then
 
 ```math
 \frac ab\le\frac{d\widetilde\pi}{d\pi}\le\frac ba,
@@ -257,7 +257,7 @@ Zero weights can make the logarithm of a likelihood estimate undefined even when
 
 We use $`\|P-Q\|_{\mathrm{TV}}=\tfrac12\int|dP-dQ|`$.
 
-**Proof.** Put $`c=\mathbb E_\pi h\in[a,b]`$. For $`a<b`$, the chord bound for the convex function $`|x-c|`$ yields
+**Proof.** Put $`c=\mathbb E_\pi h\in[a,b]`$. For $`a\lt b`$, the chord bound for the convex function $`|x-c|`$ yields
 
 ```math
 \mathbb E_\pi|h-c|

@@ -196,10 +196,12 @@ N_{\rm CNOT}=6N_T^{(3)}+4(4\ell-6)+2N_{CP}+3N_{SW}+2M.
 The last term expands the $`2M`$ CZs as $`H`$-CNOT-$`H`$. The corresponding total native-gate bound, treating $`H,X,Z,S,T`$ and CNOT as gates, is
 
 ```math
-G_{\rm shot}\le15N_T^{(3)}+4(4\ell-6)
-+[(2M+1)n+4+2(\ell+1)]
-+[(2M+1)X_A+2MW+1]
-+6M+(M+4)+3N_{SW}+2N_{CP}+3N_{CP}g_z(\xi).
+\begin{aligned}
+G_{\rm shot}\le{}&15N_T^{(3)}+4(4\ell-6)
+ +[(2M+1)n+4+2(\ell+1)]\\
+&+[(2M+1)X_A+2MW+1]+6M+(M+4)\\
+&+3N_{SW}+2N_{CP}+3N_{CP}g_z(\xi).
+\end{aligned}
 ```
 
 The compiler's actual returned sequences can replace these upper bounds. Ross–Selinger synthesis gives practical near-optimal logarithmic $`T`$ counts with its stated algorithmic qualifications. Solovay–Kitaev supplies a constructive polylogarithmic alternative without relying on the strongest practical synthesis assumptions. The chosen compiler and its classical work must be recorded for a numerical resource estimate; an unqualified unit-cost arbitrary rotation is not a fault-tolerant gate count.

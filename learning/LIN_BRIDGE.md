@@ -72,7 +72,7 @@ This law is also the law of the mean of two independent Bernoulli samples. Yet t
 
 ## 2. Why the clock carries the probability
 
-**Route: M04–M07, integrated in M11.** For $`0<p<1`$, normalize the good and bad parts of $`A|0\rangle`$ to obtain orthogonal states $`|g\rangle`$ and $`|b\rangle`$. In the ordered basis $`(|b\rangle,|g\rangle)`$,
+**Route: M04–M07, integrated in M11.** For $`0\lt p\lt 1`$, normalize the good and bad parts of $`A|0\rangle`$ to obtain orthogonal states $`|g\rangle`$ and $`|b\rangle`$. In the ordered basis $`(|b\rangle,|g\rangle)`$,
 
 ```math
 |\psi\rangle=\begin{pmatrix}\sqrt{1-p}\\\sqrt p\end{pmatrix},
@@ -194,13 +194,15 @@ At either endpoint the orientation chooses a zero-probability primitive, making 
 
 ## 6. Read the application branches with their conditions
 
-**Route: M22–M27.** Two distinct uses become available after the core theorem.
+**Route: M22–M27 and M30.** The core theorem has several applications with different access and independence requirements.
 
 For independent nonnegative estimates of factors $`p_i`$, the product has mean $`\prod_i p_i`$. This identity can supply an unbiased random likelihood weight. In pseudo-marginal sampling, augmenting the state by the current weight gives a target density proportional to $`\rho(\theta)wD_\theta(dw)`$. Integrating out the weight yields $`\rho(\theta)\mathbb Ew`$, the desired marginal. Retaining that weight after a rejection is part of the algorithm. The [positive-weight account](../science/positive-weights.md) derives the product variance, perturbed target bounds and exact acceptance requirements. These claims do not establish faster mixing: a lower variance need not give a more favorable distribution for every use.
 
 The compiled bias bound also has a useful relative meaning. If $`|\mu_i-p_i|\le\beta_i p_i(1-p_i)`$ with $`0\le\beta_i<1`$, then for $`p_i>0`$ the mean ratio $`\mu_i/p_i`$ lies in $`[1-\beta_i,1+\beta_i]`$. Conditional independence multiplies these intervals for a likelihood product. Controlling the ratio before and after normalization then bounds the perturbed target distribution, without dividing by a minimum positive compiled probability. Zero factors remain zero by endpoint exactness. The scientific page supplies the sharp normalization bound and its separate intended-model conditions.
 
 For ideal state restoration, the measurement's action on the target matters as well as its clock probabilities. Centering the physical powers for odd $`M`$ makes each outcome operator proportional to either the identity or a fixed involution on one Grover plane. Tracking the parity of involution outcomes allows restoration while keeping the first estimate. The [restoration proof](../science/restoration.md) gives an interior mean of two rounds, but an unbounded stopping tail. This is a separate ideal extension; it does not inherit the destructive estimator's deterministic work cap or a generic finite-synthesis guarantee.
+
+For a three-label source, use Lin's Sections 3.3–3.5 and 4.2 to identify the clock and the Grover power for each singleton label. Three independent bounded outputs $`X_i`$ determine the weights $`X_i/3`$ and leave $`1-\sum_iX_i/3`$ for a fresh unbiased estimate from the remaining rounds. Compute that affine combination for the worked readout, then derive its exact mean and account for every query. The [simplex application](../science/simplex-application.md) shows why the variance bound on each scalar output is enough to control the total error.
 
 ## 7. Join the result to a fair comparison
 
