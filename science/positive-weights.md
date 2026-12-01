@@ -159,16 +159,16 @@ The parameter and observed factor index may remain classical. Process the factor
 For a sampler $`A_{i,\theta}`$, a Grover step contains the sampler, its inverse, the success reflection, and the initial-state reflection, with all controls charged. A complete likelihood evaluation has a cost of the form
 
 ```math
+\begin{aligned}
 C_{\mathrm{eval}}(\theta)
-=\sum_i\left[
-C_{\mathrm{prepare},i}
-+M_iC_{\mathrm{controlled\ Grover},i}
-+C_{\mathrm{clock},i}
-+C_{\mathrm{readout},i}
-+C_{\mathrm{output},i}
-\right]
-+C_{\mathrm{data}}+C_{\mathrm{product}}.
+={}&\sum_i\bigl[C_{\mathrm{prepare},i}
+ +M_iC_{\mathrm{controlled\ Grover},i}
+ +C_{\mathrm{clock},i}\\
+&\hspace{1.7em} +C_{\mathrm{readout},i}
+ +C_{\mathrm{output},i}\bigr]\\
+&+C_{\mathrm{data}}+C_{\mathrm{product}}.
 \qquad\text{(11)}
+\end{aligned}
 ```
 
 All terms in (11) must use a common work or time unit. This is an accounting interface, not a gate bound. If the finite-precision orientation in Section 6 is used, its extra independent sampler execution is also charged. The per-step classical proposal, parameter updates, compilation, acceptance calculation, and any initialization retries are additional costs. Sequential factor processing uses at most the largest factor workspace plus the largest clock and any required ancillas. It still reads all required observation bits and carries out the classical product calculation.
