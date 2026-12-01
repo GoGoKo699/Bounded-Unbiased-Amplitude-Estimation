@@ -24,7 +24,7 @@ The number of sampler calls is deterministic for the destructive estimator. The 
 
 ## Comparing variances at the same sampler-call budget
 
-For $`0<p<1`$, one ideal sine-clock output has the same variance as the average of $`1/\kappa_M`$ independent Bernoulli samples, if fractional sample counts are used only as a numerical equivalence. An actual average needs an integer number of samples. The following table isolates sampler calls and omits reflection, clock, measurement and reset costs.
+For $`0\lt p\lt 1`$, one ideal sine-clock output has the same variance as the average of $`1/\kappa_M`$ independent Bernoulli samples, if fractional sample counts are used only as a numerical equivalence. An actual average needs an integer number of samples. The following table isolates sampler calls and omits reflection, clock, measurement and reset costs.
 
 | $`M`$ | $`\kappa_M`$ | Sampler or inverse calls | Equivalent Bernoulli count $`1/\kappa_M`$ | Equivalence divided by sampler calls |
 |---:|---:|---:|---:|---:|

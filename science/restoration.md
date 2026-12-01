@@ -1,6 +1,6 @@
 # Ideal state restoration
 
-For odd $`M`$, a centered version of the sine estimator can return its first output and then restore the target state exactly. It takes two rounds on average for every $`0<p<1`$, but has no deterministic bound on the number of rounds. This is a separate ideal-unitary extension of the [fixed-work estimator](model-and-estimator.md).
+For odd $`M`$, a centered version of the sine estimator can return its first output and then restore the target state exactly. It takes two rounds on average for every $`0\lt p\lt 1`$, but has no deterministic bound on the number of rounds. This is a separate ideal-unitary extension of the [fixed-work estimator](model-and-estimator.md).
 
 The restoration proof uses exact reflection symmetries of the sine preparation and readout. Generic finite synthesis does not preserve those symmetries, so the [finite-precision moment theorem](finite-precision.md) does not by itself establish a compiled restoration guarantee.
 
@@ -26,7 +26,7 @@ The effective powers are $`G^{r-h}`$, with integer exponents symmetric about zer
 
 ## 2. Every outcome applies one of two target unitaries
 
-For $`0<p<1`$, let $`\mathcal H_\phi`$ be the Grover invariant plane with eigenvectors $`|+\rangle,|-\rangle`$ and eigenvalues $`e^{i\phi},e^{-i\phi}`$, where
+For $`0\lt p\lt 1`$, let $`\mathcal H_\phi`$ be the Grover invariant plane with eigenvectors $`|+\rangle,|-\rangle`$ and eigenvalues $`e^{i\phi},e^{-i\phi}`$, where
 
 ```math
 \phi\in(0,\pi),\qquad \cos\phi=1-2p.
@@ -148,7 +148,7 @@ s=\sum_{r=1}^{M}a_r^2\sin^2((r-h)\phi).
 \qquad\text{(8)}
 ```
 
-All $`a_r`$ are nonzero, and the labels $`r=h\pm1`$ exist for $`M\ge3`$. Thus $`s=0`$ implies $`\sin\phi=0`$. Conversely $`\phi=0`$ and $`\phi=\pi`$ make every term zero. Hence $`s>0`$ for every $`0<p<1`$, and restoration occurs almost surely.
+All $`a_r`$ are nonzero, and the labels $`r=h\pm1`$ exist for $`M\ge3`$. Thus $`s=0`$ implies $`\sin\phi=0`$. Conversely $`\phi=0`$ and $`\phi=\pi`$ make every term zero. Hence $`s>0`$ for every $`0\lt p\lt 1`$, and restoration occurs almost surely.
 
 At $`p=0`$, the clock returns $`j=1`$. At $`p=1`$, it returns $`j=M`$, which is odd. Both endpoints therefore stop in one round and preserve the target up to an irrelevant global phase. They can be handled directly without defining distinct $`+\phi`$ and $`-\phi`$ eigenvectors.
 
@@ -180,7 +180,7 @@ C_{\mathrm{round}}
 +g_{\mathrm{clock\ init/readout/reset}}+g_{\mathrm{classical}}.
 ```
 
-The expected total is $`2C_{\mathrm{round}}`$ for $`0<p<1`$, plus any initial preparation of the target. The target is prepared once and reused through the restoration rounds. Every application of $`G`$ or $`G^\dagger`$ still contains its sampler, inverse, and reflection work. The [native circuit ledger](circuits-and-resources.md) supplies those components.
+The expected total is $`2C_{\mathrm{round}}`$ for $`0\lt p\lt 1`$, plus any initial preparation of the target. The target is prepared once and reused through the restoration rounds. Every application of $`G`$ or $`G^\dagger`$ still contains its sampler, inverse, and reflection work. The [native circuit ledger](circuits-and-resources.md) supplies those components.
 
 This expectation does not satisfy a deterministic cap on the total coherent work before the target is discarded. It therefore does not replace the fixed-block construction in the main estimator theorem. Measurement reversal and repeated state restoration are established techniques; the [related-work discussion](../references/related-work.md) gives the relevant amplitude-estimation and state-restoration references. The calculation here supplies the particular sine-clock parity identity and its stopping law.
 

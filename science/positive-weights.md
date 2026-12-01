@@ -54,7 +54,7 @@ These statements concern the probability of the sampler actually implemented. Th
 Let $`(\Theta,\mu)`$ be a parameter space with a reference measure. Suppose:
 
 1. $`\rho:\Theta\to[0,\infty)`$ is a known measurable prefactor, including the prior and any exactly evaluated likelihood terms.
-2. $`\ell(\theta)\ge0`$ is the likelihood term to be estimated, and $`0<C:=\int\rho(\theta)\ell(\theta)\,\mu(d\theta)<\infty`$.
+2. $`\ell(\theta)\ge0`$ is the likelihood term to be estimated, and $`0\lt C:=\int\rho(\theta)\ell(\theta)\,\mu(d\theta)<\infty`$.
 3. At each parameter value, an executable probability kernel $`D_\theta(dw)`$ generates a finite nonnegative weight satisfying $`\int wD_\theta(dw)=\ell(\theta)`$.
 4. The classical proposal has a measurable density $`k(\theta,\theta')`$ with respect to $`\mu`$, and the required prefactor and proposal ratios can be evaluated and sampled correctly.
 
@@ -208,7 +208,7 @@ The inequality $`\sqrt2<99/70`$ proves that (12) is greater than $`8/546875>10^{
 >\mathbb E(\overline B_6-t)_+,
 ```
 
-so $`Z_7\not\le_{\mathrm{cx}}\overline B_6`$. Nevertheless
+so $`Z_7\nleq_{\mathrm{cx}}\overline B_6`$. Nevertheless
 
 ```math
 \mathrm{Var}(Z_7)
@@ -245,7 +245,7 @@ Zero weights can make the logarithm of a likelihood estimate undefined even when
 
 ### 6.1 A reweighting bound
 
-**Lemma 3.** Let $`\pi`$ be a probability measure, and let $`h`$ be measurable with $`0<a\le h\le b<\infty`$, $`\pi`$-almost surely. Define $`d\widetilde\pi=h\,d\pi/\mathbb E_\pi h`$. Then
+**Lemma 3.** Let $`\pi`$ be a probability measure, and let $`h`$ be measurable with $`0\lt a\le h\le b<\infty`$, $`\pi`$-almost surely. Define $`d\widetilde\pi=h\,d\pi/\mathbb E_\pi h`$. Then
 
 ```math
 \frac ab\le\frac{d\widetilde\pi}{d\pi}\le\frac ba,
@@ -257,7 +257,7 @@ Zero weights can make the logarithm of a likelihood estimate undefined even when
 
 We use $`\|P-Q\|_{\mathrm{TV}}=\tfrac12\int|dP-dQ|`$.
 
-**Proof.** Put $`c=\mathbb E_\pi h\in[a,b]`$. For $`a<b`$, the chord bound for the convex function $`|x-c|`$ yields
+**Proof.** Put $`c=\mathbb E_\pi h\in[a,b]`$. For $`a\lt b`$, the chord bound for the convex function $`|x-c|`$ yields
 
 ```math
 \mathbb E_\pi|h-c|

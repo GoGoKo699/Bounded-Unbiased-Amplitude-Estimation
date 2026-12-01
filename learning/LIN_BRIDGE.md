@@ -72,7 +72,7 @@ This law is also the law of the mean of two independent Bernoulli samples. Yet t
 
 ## 2. Why the clock carries the probability
 
-**Route: M04–M07, integrated in M11.** For $`0<p<1`$, normalize the good and bad parts of $`A|0\rangle`$ to obtain orthogonal states $`|g\rangle`$ and $`|b\rangle`$. In the ordered basis $`(|b\rangle,|g\rangle)`$,
+**Route: M04–M07, integrated in M11.** For $`0\lt p\lt 1`$, normalize the good and bad parts of $`A|0\rangle`$ to obtain orthogonal states $`|g\rangle`$ and $`|b\rangle`$. In the ordered basis $`(|b\rangle,|g\rangle)`$,
 
 ```math
 |\psi\rangle=\begin{pmatrix}\sqrt{1-p}\\\sqrt p\end{pmatrix},
@@ -202,7 +202,7 @@ The compiled bias bound also has a useful relative meaning. If $`|\mu_i-p_i|\le\
 
 For ideal state restoration, the measurement's action on the target matters as well as its clock probabilities. Centering the physical powers for odd $`M`$ makes each outcome operator proportional to either the identity or a fixed involution on one Grover plane. Tracking the parity of involution outcomes allows restoration while keeping the first estimate. The [restoration proof](../science/restoration.md) gives an interior mean of two rounds, but an unbounded stopping tail. This is a separate ideal extension; it does not inherit the destructive estimator's deterministic work cap or a generic finite-synthesis guarantee.
 
-For a three-label source, use Lin ``3.3–3.5 and 4.2 to identify the clock and the Grover power for each singleton label. Three independent bounded outputs $`X_i`$ determine the weights $`X_i/3`$ and leave $`1-\sum_iX_i/3`$ for a fresh unbiased estimate from the remaining rounds. Compute that affine combination for the worked readout, then derive its exact mean and account for every query. The [simplex application](../science/simplex-application.md) shows why the variance bound on each scalar output is enough to control the total error.
+For a three-label source, use Lin's Sections 3.3–3.5 and 4.2 to identify the clock and the Grover power for each singleton label. Three independent bounded outputs $`X_i`$ determine the weights $`X_i/3`$ and leave $`1-\sum_iX_i/3`$ for a fresh unbiased estimate from the remaining rounds. Compute that affine combination for the worked readout, then derive its exact mean and account for every query. The [simplex application](../science/simplex-application.md) shows why the variance bound on each scalar output is enough to control the total error.
 
 ## 7. Join the result to a fair comparison
 

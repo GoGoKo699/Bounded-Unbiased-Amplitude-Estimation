@@ -31,7 +31,7 @@ Z\in[0,1],\qquad
 
 ## 1. Reduce the target dynamics to a clock phase
 
-First suppose $`0<p<1`$. Define normalized good and bad states
+First suppose $`0\lt p\lt 1`$. Define normalized good and bad states
 
 ```math
 |b\rangle=\frac{(I-\Pi)|\psi\rangle}{\sqrt{1-p}},
